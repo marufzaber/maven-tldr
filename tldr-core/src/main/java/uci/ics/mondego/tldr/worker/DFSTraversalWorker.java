@@ -10,10 +10,16 @@ import org.apache.log4j.Logger;
 import uci.ics.mondego.tldr.TLDR;
 import uci.ics.mondego.tldr.resolution.DFSTraversal;
 
+/**
+ * This worker traverses the dependency graphs from the nodes i.e. methods/fields that 
+ * have been impacted.
+ * @author demigorgan
+ *
+ */
 public class DFSTraversalWorker extends Worker{
-
 	private final String entity;
 	private static final Logger logger = LogManager.getLogger(DFSTraversalWorker.class);
+	
 	public DFSTraversalWorker(String entity){
 		this.entity = entity;
 	}
@@ -38,13 +44,18 @@ public class DFSTraversalWorker extends Worker{
 		}			
 	}
 	
-	private void extractTransitiveDependency() throws InstantiationException, 
-	    IllegalAccessException, IllegalArgumentException, InvocationTargetException, 
-	    NoSuchMethodException, SecurityException{
+	private void extractTransitiveDependency() 
+			throws InstantiationException, 
+			IllegalAccessException, 
+			IllegalArgumentException, 
+			InvocationTargetException, 
+			NoSuchMethodException, 
+			SecurityException {
+		
 		DFSTraversal dfs = new DFSTraversal();	             
 	    List<String> dep = dfs.get_all_dependent(entity);
 	    dfs.closeRedis();
-	   // logger.debug(entity+" -- DFS TRaversal done, entity to test is written to App");
+	    logger.debug(entity+" -- DFS TRaversal done, entity to test is written to App");
 	    for(int i=0;i<dep.size();i++){
 	    	TLDR.entityToTest.put(dep.get(i), true);
 	    }      

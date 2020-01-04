@@ -61,5 +61,5 @@
     <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
     <property name="sun.cpu.isalist" value=""/>
   </properties>
-  <testcase name="testApp" classname="uci.ics.mondego.tldr.AppTest" time="0"/>
+  <testcase name="testApp" classname="uci.ics.mondego.tldr.AppTest" time="0.001"/>
 </testsuite>

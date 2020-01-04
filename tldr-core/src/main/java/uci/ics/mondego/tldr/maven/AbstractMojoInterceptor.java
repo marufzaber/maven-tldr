@@ -15,6 +15,11 @@ import java.util.logging.Logger;
 
 import uci.ics.mondego.tldr.tool.Constants;
 
+/**
+ * This class has been used from STARTS.
+ * @author demigorgan
+ *
+ */
 public abstract class AbstractMojoInterceptor {
 
     protected static final Logger LOGGER = Logger.getGlobal();

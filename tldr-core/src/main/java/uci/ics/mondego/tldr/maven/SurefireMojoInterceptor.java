@@ -32,7 +32,7 @@ public final class SurefireMojoInterceptor extends AbstractMojoInterceptor {
     }
 
     private static boolean isAlreadyInvoked(Object mojo) throws Exception {
-        String key = Constants.STARTS_NAME + System.identityHashCode(mojo);
+        String key = Constants.TLDR_NAME + System.identityHashCode(mojo);
         String value = System.getProperty(key);
         System.setProperty(key, "STARTS-invoked");
         return value != null;
@@ -51,7 +51,7 @@ public final class SurefireMojoInterceptor extends AbstractMojoInterceptor {
     private static void updateExcludes(Object mojo) throws Exception {
         LOGGER.log(Level.FINE, "updating Excludes");
         List<String> currentExcludes = getListField(Constants.EXCLUDES_FIELD, mojo);
-        List<String> newExcludes = new ArrayList<>(Arrays.asList(System.getProperty(Constants.STARTS_EXCLUDE_PROPERTY)
+        List<String> newExcludes = new ArrayList<>(Arrays.asList(System.getProperty(Constants.TLDR_EXCLUDE_PROPERTY)
                 .replace("[", Constants.EMPTY).replace("]", Constants.EMPTY).split(Constants.COMMA)));
         
         if (currentExcludes != null) {
