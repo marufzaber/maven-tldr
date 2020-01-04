@@ -5,4 +5,4 @@
  * @author demigorgan
  *
  */
-package uci.ics.mondego.tldr.maven;
+package uci.ics.mondego.tldr.asm;

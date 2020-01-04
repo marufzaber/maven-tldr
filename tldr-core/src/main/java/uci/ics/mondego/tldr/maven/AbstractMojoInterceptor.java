@@ -29,7 +29,8 @@ public abstract class AbstractMojoInterceptor {
     }
 
     public static URL getResource(Class<?> clz) {
-        URL resource = clz.getResource("/" + clz.getName().replace('.', File.separatorChar) + Constants.CLASS_EXTENSION);
+        URL resource = clz.getResource(
+        		"/" + clz.getName().replace('.', File.separatorChar) + Constants.CLASS_EXTENSION);
         return resource;
     }
 
@@ -48,6 +49,11 @@ public abstract class AbstractMojoInterceptor {
             field = mojo.getClass().getSuperclass().getDeclaredField(fieldName);
         }
         field.setAccessible(true);
+        
+        System.out.println("***********************************************");
+    	System.out.println(field.getName());
+    	System.out.println("***********************************************");
+        
         field.set(mojo, value);
     }
 

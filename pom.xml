@@ -39,7 +39,6 @@
   
     
   <dependency>
-  
       <groupId>junit</groupId>
       <artifactId>junit</artifactId>
       <version>4.12</version>
@@ -67,6 +66,21 @@
   <build>
   <pluginManagement>
    <plugins>
+   
+   <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-source-plugin</artifactId>
+        <version>3.0.0</version>
+        <executions>
+          <execution>
+            <id>attach-sources</id>
+            <phase>install</phase>
+            <goals>
+              <goal>jar-no-fork</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
       
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
@@ -78,14 +92,13 @@
       </plugin>
       
        <plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-plugin-plugin</artifactId>
-				<version>3.5</version>
-				<configuration>
-					<goalPrefix>tldr</goalPrefix>
-					<skipErrorNoDescriptorsFound>true</skipErrorNoDescriptorsFound>
-				</configuration>
-				
+			<groupId>org.apache.maven.plugins</groupId>
+			<artifactId>maven-plugin-plugin</artifactId>
+			<version>3.5</version>
+			<configuration>
+				<goalPrefix>tldr</goalPrefix>
+				<skipErrorNoDescriptorsFound>true</skipErrorNoDescriptorsFound>
+			</configuration>				
 			</plugin>
       </plugins>
       </pluginManagement>

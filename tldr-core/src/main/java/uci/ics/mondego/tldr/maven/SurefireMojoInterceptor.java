@@ -7,6 +7,8 @@ import java.util.logging.Level;
 
 import uci.ics.mondego.tldr.tool.Constants;
 
+/** This class is from Ekstazi. **/
+
 public final class SurefireMojoInterceptor extends AbstractMojoInterceptor {
     static final String UNSUPPORTED_SUREFIRE_VERSION_EXCEPTION = "Unsupported surefire version. ";
 
@@ -45,17 +47,7 @@ public final class SurefireMojoInterceptor extends AbstractMojoInterceptor {
                      + "Try setting excludesFile in the surefire configuration.", ex);
         }
     }
-    
-    private static void updateTests(Object mojo) throws Exception {
-    	LOGGER.log(Level.FINE, "updating Excludes");
-        List<String> currentExcludes = getListField(Constants.EXCLUDES_FIELD, mojo);
-        List<String> newExcludes = new ArrayList<>(Arrays.asList(System.getProperty(Constants.STARTS_EXCLUDE_PROPERTY)
-                .replace("[", Constants.EMPTY).replace("]", Constants.EMPTY).split(Constants.COMMA)));
-        
-        
-        setField(Constants.TESTS, mojo, newExcludes);
-    } 
-    
+
     private static void updateExcludes(Object mojo) throws Exception {
         LOGGER.log(Level.FINE, "updating Excludes");
         List<String> currentExcludes = getListField(Constants.EXCLUDES_FIELD, mojo);

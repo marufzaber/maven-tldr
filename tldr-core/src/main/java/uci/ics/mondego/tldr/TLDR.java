@@ -15,7 +15,6 @@ import redis.clients.jedis.exceptions.JedisConnectionException;
 import uci.ics.mondego.tldr.model.TestReport;
 import uci.ics.mondego.tldr.indexer.RedisHandler;
 import uci.ics.mondego.tldr.model.ThreadedChannel;
-import uci.ics.mondego.tldr.tool.ConfigLoader;
 import uci.ics.mondego.tldr.tool.FindAllTestDirectory;
 import uci.ics.mondego.tldr.tool.Constants;
 import uci.ics.mondego.tldr.tool.TLDRRunProperty;
@@ -71,27 +70,25 @@ public class TLDR {
     	Date date = new Date();      
         String LogDate= new SimpleDateFormat("yyyyMMdd").format(date);
         System.setProperty("logFilename", LogDate);
-            	
-    	ConfigLoader config = new ConfigLoader();
-    	
+            	    	
     	this.FileChangeAnalysisPool = 
-    			new ThreadedChannel<String>(config.getThread(), FileChangeAnalyzerWorker.class);
+    			new ThreadedChannel<String>(8, FileChangeAnalyzerWorker.class);
     	this.EntityChangeAnalysisPool = 
-    			new ThreadedChannel<String>(config.getThread(), EntityChangeAnalyzerWorker.class);
+    			new ThreadedChannel<String>(8, EntityChangeAnalyzerWorker.class);
     	this.DependencyExtractionPool = 
-    			new ThreadedChannel<HashMap<String, Method>>(config.getThread(), DependencyExtractorWorker.class);
+    			new ThreadedChannel<HashMap<String, Method>>(8, DependencyExtractorWorker.class);
     	this.DependencyGraphTraversalPool = 
-    			new ThreadedChannel<String>(config.getThread(),DFSTraversalWorker.class);
+    			new ThreadedChannel<String>(8,DFSTraversalWorker.class);
     	this.TestFileChangeAnalysisPool = 
-    			new ThreadedChannel<String>(config.getThread(), TestFileChangeAnalyzerWorker.class);
+    			new ThreadedChannel<String>(8, TestFileChangeAnalyzerWorker.class);
     	this.TestParseAndIndexPool = 
-    			new ThreadedChannel<String>(config.getThread(), TestChangeAnalyzerAndIndexerWorker.class);
+    			new ThreadedChannel<String>(8, TestChangeAnalyzerAndIndexerWorker.class);
     	this.TestDependencyExtractionPool = 
-    			new ThreadedChannel<HashMap<String, Method>>(config.getThread(),TestDependencyExtractorWorker.class);
+    			new ThreadedChannel<HashMap<String, Method>>(8,TestDependencyExtractorWorker.class);
     	this.EntityToTestMapPool = 
-    			new ThreadedChannel<String>(config.getThread(), EntityToTestMapWorker.class);
+    			new ThreadedChannel<String>(8, EntityToTestMapWorker.class);
     	this.IntraTestTraversalPool = 
-    			new ThreadedChannel<String>(config.getThread(), IntraTestTraversalWorker.class);
+    			new ThreadedChannel<String>(8, IntraTestTraversalWorker.class);
     	//this.TestRunnerPool = new ThreadedChannel<String>(config.getThread(), TestRunnerWorker.class);
     	    	
     	this.entityToTest = new ConcurrentHashMap<String, Boolean>();   	
@@ -112,9 +109,10 @@ public class TLDR {
        try {
     	   
 	       CLASS_DIR = tldrRunProperty.getClass_dir();	      
+
 	       String project_id = getProjectId(tldrRunProperty.getProject_name());
 	       System.setProperty(Constants.PROJECT_ID, project_id);
-	       
+	       	       
 	       logger.info("Test directory search begins");
 	       FindAllTestDirectory find = new FindAllTestDirectory(CLASS_DIR);
 	       Set<String> allTestDir = find.getAllTestDir();

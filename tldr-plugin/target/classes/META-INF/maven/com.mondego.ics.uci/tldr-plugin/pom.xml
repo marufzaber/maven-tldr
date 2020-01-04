@@ -36,13 +36,13 @@
       <version>4.12</version>
     </dependency>
     
-    
+    <!-- needed when injecting the Maven Project into a plugin  -->
     <dependency>
 	  <groupId>org.apache.maven</groupId>
 	  <artifactId>maven-core</artifactId>
 	  <version>3.0.3</version>
 	</dependency>
-                
+            
     <dependency>
         <groupId>org.apache.maven</groupId>
         <artifactId>maven-artifact</artifactId>
@@ -88,6 +88,8 @@
 	        <groupId>org.apache.maven.plugins</groupId>
 	        <artifactId>maven-surefire-plugin</artifactId>
 	      </plugin>
+	      
+	      
           
            <plugin>
              <groupId>org.apache.maven.plugins</groupId>

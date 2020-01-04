@@ -17,6 +17,8 @@ import java.util.Set;
 import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
 
+import io.netty.util.internal.ConcurrentSet;
+
 /**
  * This class is a wrapper class to manage access to Redis server. This class is Singleton
  * in nature. In order to use this class a Redis server must be opened beforehand. 
@@ -34,6 +36,7 @@ public class RedisHandler{
     private static final JedisPoolConfig poolConfig = buildPoolConfig();
     private final static JedisPool jedisPool = new JedisPool(poolConfig, "localhost", 6379,10*1000);  
     private Jedis jedis;
+    private String project_id = null;
     
     private static JedisPoolConfig buildPoolConfig() {
         final JedisPoolConfig poolConfig = new JedisPoolConfig();
@@ -99,7 +102,8 @@ public class RedisHandler{
 			if (id !=  null) {
 				projectId = Integer.parseInt(id); 
 				projectId++;
-				insert("", "LAST-PROJECT-ID", projectId+"");
+				insert("project", "LAST-PROJECT-ID", projectId+"");
+				project_id = projectId + Constants.EMPTY;
 			}
 			insert(Databases.TABLE_ID_PROJECT, projectName, projectId+"");
 		} catch (JedisConnectionException e) {
@@ -115,14 +119,14 @@ public class RedisHandler{
 	 * Returns true if the project exits in the database.
 	 */
 	public boolean projectExists(String projectName) {
-		return exists(Databases.TABLE_ID_PROJECT, projectName);
+		return jedis.exists(Databases.TABLE_ID_PROJECT + projectName);
 	}
 	
 	/**
 	 * Returns the id of a project if exists, else returns a null.
 	 */
 	public String getProjectId(String projectName) {
-		String id = getValueByKey(Databases.TABLE_ID_PROJECT, projectName);
+		String id = jedis.get(Databases.TABLE_ID_PROJECT + projectName);
 		if (id == null) {
 			return null;
 		}
@@ -167,9 +171,27 @@ public class RedisHandler{
 			throws JedisConnectionException, 
 				   NullDbIdException {		
 		String projectId = System.getProperty(Constants.PROJECT_ID);
-		String lookupKey = projectId + Constants.HYPHEN + tableId + key;
+		
+		String lookupKey = null;
+		
+		// For inserting last used ID number, no tableId or projectId should be appended.
+		if (tableId.equals("project")) {
+			lookupKey = key;
+		} 
+		// For inserting project name we don't need to append project id.
+		else if (tableId.equals(Databases.TABLE_ID_PROJECT)) {
+			lookupKey = tableId + key;
+		} 
+		else {
+			lookupKey = projectId + Constants.HYPHEN + tableId + key;
+		}
+		
 		try {
-			if(lookupKey.startsWith("null") || tableId == null || projectId == null) {
+			if (lookupKey.startsWith("null") 
+				|| tableId == null 
+				|| (!tableId.equals(Databases.TABLE_ID_PROJECT) && projectId == null)) {
+				System.out.println("hereh ************" + lookupKey + "  "
+						+ tableId+ "   " + projectId);
 				throw new NullDbIdException(key+" "+value);
 			}		    
 			jedis.set(lookupKey, value);
@@ -203,7 +225,8 @@ public class RedisHandler{
 		try{
 			String projectId = System.getProperty(Constants.PROJECT_ID);
 			String lookupKey = projectId + Constants.HYPHEN + tableId + key;
-	    	ret = jedis.exists(lookupKey);
+			
+			ret = jedis.exists(lookupKey);
 		} catch(NullPointerException e) {
 			e.printStackTrace();
 		}
