@@ -1,8 +1,5 @@
 package uci.ics.mondego.tldr.maven;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import java.util.logging.Level;
 
 import uci.ics.mondego.tldr.tool.Constants;
@@ -47,14 +44,11 @@ public final class SurefireMojoInterceptor extends AbstractMojoInterceptor {
     
     private static void updateTests(Object mojo) throws Exception {
         logger.log(Level.FINE, "updating Excludes");
-        List<String> currentTests = getListField(Constants.TESTS_FIELD, mojo);
-        List<String> newTests = 
-        		new ArrayList<>(Arrays.asList(
-        				System.getProperty(Constants.TLDR_TESTS_PROPERTY).replace("[", Constants.EMPTY).replace("]", 
-        				Constants.EMPTY).split(Constants.COMMA)));
+        String currentTests = getStringField(Constants.TESTS_FIELD, mojo);
+        String newTests = System.getProperty(Constants.TLDR_TESTS_PROPERTY);
         
         if (currentTests != null) {
-        	newTests.addAll(currentTests);
+        	newTests += (Constants.COMMA + currentTests);
         } 
         
         setField(Constants.TESTS_FIELD, mojo, newTests);

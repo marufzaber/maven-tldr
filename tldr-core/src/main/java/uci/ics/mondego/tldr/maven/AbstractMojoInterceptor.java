@@ -71,8 +71,8 @@ public abstract class AbstractMojoInterceptor {
         return field.get(mojo);
     }
 
-    protected static List<String> getListField(
+    protected static String getStringField(
     		String fieldName, Object mojo) throws Exception {
-        return (List<String>) getField(fieldName, mojo);
+        return (String) getField(fieldName, mojo);
     }
 }
