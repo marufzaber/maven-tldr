@@ -8,38 +8,30 @@ import java.io.File;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.logging.Level;
 
-import uci.ics.mondego.tldr.TLDR;
-import uci.ics.mondego.tldr.tool.Constants;
 import uci.ics.mondego.tldr.tool.PomUtil;
-import uci.ics.mondego.tldr.tool.TLDRRunProperty;
 
+import org.apache.log4j.LogManager;
+import org.apache.log4j.Logger;
 import org.apache.maven.artifact.DependencyResolutionRequiredException;
 import org.apache.maven.plugin.MojoExecutionException;
-import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.plugin.surefire.AbstractSurefireMojo;
 import org.apache.maven.plugin.surefire.SurefirePlugin;
-import org.apache.maven.plugin.surefire.util.DirectoryScanner;
-import org.apache.maven.plugins.annotations.Execute;
-import org.apache.maven.plugins.annotations.LifecyclePhase;
-import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
-import org.apache.maven.plugins.annotations.ResolutionScope;
 import org.apache.maven.project.MavenProject;
 import org.apache.maven.surefire.booter.Classpath;
-import org.apache.maven.surefire.booter.SurefireExecutionException;
-import org.apache.maven.surefire.testset.TestListResolver;
 import org.apache.maven.surefire.util.DefaultScanResult;
 
+/**
+ * Base Mojo for TLDR.
+ * @author demigorgan
+ *
+ */
 abstract class BaseMojo extends SurefirePlugin {
     static final String STAR = "*";
-   
+	private static final Logger logger = LogManager.getLogger(BaseMojo.class);
+    
     /**
      * Log levels as defined in java.util.logging.Level.
      */
@@ -71,9 +63,7 @@ abstract class BaseMojo extends SurefirePlugin {
     
     protected Classpath sureFireClassPath;
 
-   
-    public List getTestClasses() {
-        long start = System.currentTimeMillis();
+    public List<String> getTestClasses() {
         DefaultScanResult defaultScanResult = null;
         try {
             Method scanMethod = AbstractSurefireMojo.class.getDeclaredMethod("scanForTestClasses", null);
@@ -86,7 +76,6 @@ abstract class BaseMojo extends SurefirePlugin {
         } catch (IllegalAccessException iae) {
             iae.printStackTrace();
         }
-        long end = System.currentTimeMillis();
         return (List<String>) defaultScanResult.getFiles();
     }
     
@@ -100,6 +89,23 @@ abstract class BaseMojo extends SurefirePlugin {
         }
         return sureFireClassPath;
     }
-
-
+    
+    public void setIncludesExcludes() throws MojoExecutionException {
+        try {
+        	Field projectField = AbstractSurefireMojo.class.getDeclaredField("project");
+            projectField.setAccessible(true);
+            MavenProject accessedProject = (MavenProject) projectField.get(this);
+            List<String> includes = PomUtil.getFromPom("include", accessedProject);
+            List<String> excludes = PomUtil.getFromPom("exclude", accessedProject);
+            logger.info("@@Excludes: " + excludes);
+            logger.info("@@Includes: " + includes);
+           
+            setIncludes(includes);
+            setExcludes(excludes);
+        } catch (NoSuchFieldException nsfe) {
+            nsfe.printStackTrace();
+        } catch (IllegalAccessException iae) {
+            iae.printStackTrace();
+        }
+    }
 }

@@ -19,12 +19,9 @@ public class Constants {
 
 	public static final String TLDR_NAME = "TLDR";
 
-	public static final String ARGLINE_FIELD = "argLine";
-	public static final String EXCLUDES_FIELD = "excludes";
-	public static final String TESTS = "tests";
+	public static final String TESTS_FIELD = "tests";
 
-	
-	public static final String TLDR_EXCLUDE_PROPERTY = "TLDR_EXCLUDES";
+	public static final String TLDR_TESTS_PROPERTY = "TLDR_TESTS";
     public static String MOJO_EXECUTION_EXCEPTION_BIN = "org.apache.maven.plugin.MojoExecutionException";
 
     // simple characters:

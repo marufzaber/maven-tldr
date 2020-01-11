@@ -22,7 +22,7 @@ import uci.ics.mondego.tldr.tool.Constants;
  */
 public abstract class AbstractMojoInterceptor {
 
-    protected static final Logger LOGGER = Logger.getGlobal();
+    protected static final Logger logger = Logger.getGlobal();
 
     public static URL extractJarURL(URL url) throws IOException {
         JarURLConnection connection = (JarURLConnection) url.openConnection();
@@ -39,14 +39,16 @@ public abstract class AbstractMojoInterceptor {
         return resource;
     }
 
-    protected static void throwMojoExecutionException(Object mojo, String message, Exception cause) throws Exception {
+    protected static void throwMojoExecutionException(
+    		Object mojo, String message, Exception cause) throws Exception {
         Class<?> clz = mojo.getClass().getClassLoader().loadClass(Constants.MOJO_EXECUTION_EXCEPTION_BIN);
         Constructor<?> con = clz.getConstructor(String.class, Exception.class);
         Exception ex = (Exception) con.newInstance(message, cause);
         throw ex;
     }
 
-    protected static void setField(String fieldName, Object mojo, Object value) throws Exception {
+    protected static void setField(
+    		String fieldName, Object mojo, Object value) throws Exception {
         Field field;
         try {
             field = mojo.getClass().getDeclaredField(fieldName);
@@ -54,10 +56,6 @@ public abstract class AbstractMojoInterceptor {
             field = mojo.getClass().getSuperclass().getDeclaredField(fieldName);
         }
         field.setAccessible(true);
-        
-        System.out.println("***********************************************");
-    	System.out.println(field.getName());
-    	System.out.println("***********************************************");
         
         field.set(mojo, value);
     }
@@ -73,7 +71,8 @@ public abstract class AbstractMojoInterceptor {
         return field.get(mojo);
     }
 
-    protected static List<String> getListField(String fieldName, Object mojo) throws Exception {
+    protected static List<String> getListField(
+    		String fieldName, Object mojo) throws Exception {
         return (List<String>) getField(fieldName, mojo);
     }
 }

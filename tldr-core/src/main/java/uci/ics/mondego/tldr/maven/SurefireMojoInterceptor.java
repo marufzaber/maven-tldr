@@ -7,8 +7,6 @@ import java.util.logging.Level;
 
 import uci.ics.mondego.tldr.tool.Constants;
 
-/** This class is from Ekstazi. **/
-
 public final class SurefireMojoInterceptor extends AbstractMojoInterceptor {
     static final String UNSUPPORTED_SUREFIRE_VERSION_EXCEPTION = "Unsupported surefire version. ";
 
@@ -21,7 +19,7 @@ public final class SurefireMojoInterceptor extends AbstractMojoInterceptor {
         }
         checkSurefireVersion(mojo);
         try {
-            updateExcludes(mojo);
+        	updateTests(mojo);
         } catch (Exception ex) {
             throwMojoExecutionException(mojo, UNSUPPORTED_SUREFIRE_VERSION_EXCEPTION, ex);
         }
@@ -40,25 +38,25 @@ public final class SurefireMojoInterceptor extends AbstractMojoInterceptor {
 
     private static void checkSurefireVersion(Object mojo) throws Exception {
         try {
-            getField(Constants.ARGLINE_FIELD, mojo);
-            getField(Constants.EXCLUDES_FIELD, mojo);
+            getField(Constants.TESTS_FIELD, mojo);
         } catch (NoSuchMethodException ex) {
             throwMojoExecutionException(mojo, UNSUPPORTED_SUREFIRE_VERSION_EXCEPTION
-                     + "Try setting excludesFile in the surefire configuration.", ex);
+                     + "Try setting Tests in the surefire configuration.", ex);
         }
     }
-
-    private static void updateExcludes(Object mojo) throws Exception {
-        LOGGER.log(Level.FINE, "updating Excludes");
-        List<String> currentExcludes = getListField(Constants.EXCLUDES_FIELD, mojo);
-        List<String> newExcludes = new ArrayList<>(Arrays.asList(System.getProperty(Constants.TLDR_EXCLUDE_PROPERTY)
-                .replace("[", Constants.EMPTY).replace("]", Constants.EMPTY).split(Constants.COMMA)));
+    
+    private static void updateTests(Object mojo) throws Exception {
+        logger.log(Level.FINE, "updating Excludes");
+        List<String> currentTests = getListField(Constants.TESTS_FIELD, mojo);
+        List<String> newTests = 
+        		new ArrayList<>(Arrays.asList(
+        				System.getProperty(Constants.TLDR_TESTS_PROPERTY).replace("[", Constants.EMPTY).replace("]", 
+        				Constants.EMPTY).split(Constants.COMMA)));
         
-        if (currentExcludes != null) {
-            newExcludes.addAll(currentExcludes);
-        } else {
-            newExcludes.add("**/*$*");
-        }
-        setField(Constants.EXCLUDES_FIELD, mojo, newExcludes);
+        if (currentTests != null) {
+        	newTests.addAll(currentTests);
+        } 
+        
+        setField(Constants.TESTS_FIELD, mojo, newTests);
     }
 }

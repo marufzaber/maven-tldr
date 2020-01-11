@@ -44,7 +44,12 @@ public final class MavenCFT implements ClassFileTransformer {
             this.mavenInterceptorName = interceptorName;
         }
 
-        public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] exceptions) {
+        public MethodVisitor visitMethod (
+        		int access, 
+        		String name, 
+        		String desc, 
+        		String signature, 
+        		String[] exceptions) {
             MethodVisitor mv = cv.visitMethod(access, name, desc, signature, exceptions);
             if (name.equals(Constants.EXECUTE_MNAME) && desc.equals(Constants.EXECUTE_MDESC)) {
                 mv = new MavenMethodVisitor(mavenInterceptorName, name, desc, mv);

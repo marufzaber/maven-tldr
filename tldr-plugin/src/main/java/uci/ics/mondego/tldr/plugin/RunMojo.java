@@ -1,27 +1,34 @@
 package uci.ics.mondego.tldr.plugin;
 
+import org.apache.log4j.LogManager;
+import org.apache.log4j.Logger;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
-import org.apache.maven.plugins.annotations.Execute;
-import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.ResolutionScope;
 
-import uci.ics.mondego.tldr.TLDR;
-import uci.ics.mondego.tldr.tool.TLDRRunProperty;
+import uci.ics.mondego.tldr.maven.AgentLoader;
+import uci.ics.mondego.tldr.tool.Constants;
 
-@Mojo(name = "run", requiresDirectInvocation = true)
+/**
+ * Mojo to run TLDR
+ * @author demigorgan
+ *
+ */
+@Mojo(name = "run", requiresDependencyResolution = ResolutionScope.TEST)
 public class RunMojo extends DiffMojo {
 
-	 public void execute() throws MojoExecutionException, MojoFailureException {
-	    	TLDR tldr = new TLDR();
-	    	TLDRRunProperty tldrRunProperty = 
-	    			new TLDRRunProperty(projectBuildDir, "math", commit_hash, commit_serial, "maven");
-	    	
-	    	System.out.println("***********************************************");
-	    	System.out.println(" run ");
-	    	System.out.println("***********************************************");
-	    	super.execute();
-	    }
-	    
+	 private static final Logger logger = LogManager.getLogger(RunMojo.class);	 
+	 protected String impactedTests =  null;
+
+	 @Override
+	 public void execute() throws MojoExecutionException, MojoFailureException  {
+	     setIncludesExcludes();
+	     if (AgentLoader.loadDynamicAgent()) {
+	        	logger.info("AGENT LOADED!!!");
+	            System.setProperty(Constants.TLDR_TESTS_PROPERTY, getImpactedTests());
+	        } else {
+	            throw new MojoExecutionException("I COULD NOT ATTACH THE AGENT");
+	        }
+	 }
 }
