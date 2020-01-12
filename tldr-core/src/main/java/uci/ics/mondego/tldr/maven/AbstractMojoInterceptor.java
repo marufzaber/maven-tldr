@@ -10,7 +10,6 @@ import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.net.JarURLConnection;
 import java.net.URL;
-import java.util.List;
 import java.util.logging.Logger;
 
 import uci.ics.mondego.tldr.tool.Constants;

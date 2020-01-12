@@ -20,6 +20,7 @@ public final class AgentLoader {
             if (System.getProperty(AGENT_INIT) != null) {
                 return true;
             }
+            
             System.setProperty(AGENT_INIT, Constants.EMPTY);
 
             URL agentJarURL = AbstractMojoInterceptor.class.getResource("JavaAgent.class");
@@ -32,6 +33,7 @@ public final class AgentLoader {
 
     public static boolean loadAgent(URL aju) throws Exception {
         URL toolsJarFile = findToolsJar();
+
         if (toolsJarFile == null) {
             return false;
         }

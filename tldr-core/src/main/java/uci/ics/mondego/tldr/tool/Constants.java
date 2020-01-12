@@ -12,8 +12,8 @@ public class Constants {
 
 	public static final String ABSTRACT_SUREFIRE_MOJO_VM = "org/apache/maven/plugin/surefire/AbstractSurefireMojo";
 	public static final String ABSTRACT_SUREFIRE_MOJO_BIN = "org.apache.maven.plugin.surefire.AbstractSurefireMojo";
-	public static final String SUREFIRE_INTERCEPTOR_CLASS_VM = "edu/illinois/starts/maven/SurefireMojoInterceptor";
-
+	public static final String SUREFIRE_INTERCEPTOR_CLASS_VM = "uci/ics/mondego/tldr/maven/SurefireMojoInterceptor";
+	
 	public static final String EXECUTE_MNAME = "execute";
 	public static final String EXECUTE_MDESC = "()V";
 
@@ -33,17 +33,6 @@ public class Constants {
     public static final String STAR = "*";
     public static final String NEW_LINE = "\n";
     
-    public static final String MILLISECOND = "ms";
-
-    // Logger Messages:
-    public static final String NO_TESTS_ARE_SELECTED_TO_RUN = "No tests are selected to run.";
-    public static final String TIME_COMPUTING_NON_AFFECTED = "[TIME]COMPUTING NON-AFFECTED: ";
-    public static final String PROFILE_RUN_MOJO_TOTAL = "[PROFILE] RUN-MOJO-TOTAL: ";
-    public static final String PROFILE_END_OF_RUN_MOJO = "[PROFILE] END-OF-RUN-MOJO: ";
-    public static final String PROFILE_TEST_RUNNING_TIME = "[PROFILE] TEST-RUNNING-TIME: ";
-    public static final String PROFILE_TLDR_MOJO_UPDATE_TIME = "[PROFILE] STARTS-MOJO-UPDATE-TIME: ";
-    public static final String PROFILE_UPDATE_FOR_NEXT_RUN_TOTAL = "[PROFILE] updateForNextRun(total): ";
-
     public static final String CLASSES = "classes";
     public static final String JAVA_HOME = "java.home";
     public static final String SF_CLASSPATH = "sf-classpath";

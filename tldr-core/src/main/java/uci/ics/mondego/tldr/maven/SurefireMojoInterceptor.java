@@ -46,7 +46,7 @@ public final class SurefireMojoInterceptor extends AbstractMojoInterceptor {
         logger.log(Level.FINE, "updating Excludes");
         String currentTests = getStringField(Constants.TESTS_FIELD, mojo);
         String newTests = System.getProperty(Constants.TLDR_TESTS_PROPERTY);
-        
+        System.out.println("***********************  "+newTests+"  **************************");
         if (currentTests != null) {
         	newTests += (Constants.COMMA + currentTests);
         } 

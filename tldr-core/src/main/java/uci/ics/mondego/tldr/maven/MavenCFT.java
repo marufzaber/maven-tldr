@@ -19,7 +19,11 @@ public final class MavenCFT implements ClassFileTransformer {
 
         private final String mavenInterceptorName;
 
-        public MavenMethodVisitor(String interceptorName, String methodName, String methodDesc, MethodVisitor mv) {
+        public MavenMethodVisitor(
+        		String interceptorName, 
+        		String methodName, 
+        		String methodDesc, 
+        		MethodVisitor mv) {
             super(Opcodes.ASM5, mv);
             this.mavenInterceptorName = interceptorName;
             this.mavenMethodName = methodName;
@@ -78,7 +82,8 @@ public final class MavenCFT implements ClassFileTransformer {
     		String interceptorName) {
         ClassReader classReader = new ClassReader(classfileBuffer);
         ClassWriter classWriter = new ClassWriter(classReader, ClassWriter.COMPUTE_MAXS);
-        ClassVisitor visitor = new MavenClassVisitor(className, interceptorName, classWriter);
+        ClassVisitor visitor = 
+        		new MavenClassVisitor(className, interceptorName, classWriter);
         classReader.accept(visitor, 0);
         return classWriter.toByteArray();
     }
