@@ -4,8 +4,6 @@ import org.apache.log4j.LogManager;
 import org.apache.log4j.Logger;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
-import org.apache.maven.plugins.annotations.Execute;
-import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.ResolutionScope;
 
@@ -17,8 +15,7 @@ import uci.ics.mondego.tldr.tool.Constants;
  * @author demigorgan
  *
  */
-@Mojo(name = "run", requiresDirectInvocation = true, requiresDependencyResolution = ResolutionScope.TEST)
-@Execute(phase = LifecyclePhase.TEST, lifecycle = "tldr")
+@Mojo(name = "run", requiresDependencyResolution = ResolutionScope.TEST)
 public class RunMojo extends DiffMojo {
 
 	 private static final Logger logger = LogManager.getLogger(RunMojo.class);	 
@@ -29,7 +26,7 @@ public class RunMojo extends DiffMojo {
 	     setIncludesExcludes();
 	     if (AgentLoader.loadDynamicAgent()) {
 	        	logger.info("AGENT LOADED!!!");
-	            System.setProperty(Constants.TLDR_TESTS_PROPERTY, getImpactedTests());
+	            System.setProperty(Constants.TLDR_TEST_PROPERTY, getImpactedTests());
 	        } else {
 	            throw new MojoExecutionException("I COULD NOT ATTACH THE AGENT");
 	        }

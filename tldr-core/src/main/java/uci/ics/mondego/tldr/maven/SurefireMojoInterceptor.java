@@ -35,7 +35,7 @@ public final class SurefireMojoInterceptor extends AbstractMojoInterceptor {
 
     private static void checkSurefireVersion(Object mojo) throws Exception {
         try {
-            getField(Constants.TESTS_FIELD, mojo);
+            getField(Constants.TEST_FIELD, mojo);
         } catch (NoSuchMethodException ex) {
             throwMojoExecutionException(mojo, UNSUPPORTED_SUREFIRE_VERSION_EXCEPTION
                      + "Try setting Tests in the surefire configuration.", ex);
@@ -44,13 +44,13 @@ public final class SurefireMojoInterceptor extends AbstractMojoInterceptor {
     
     private static void updateTests(Object mojo) throws Exception {
         logger.log(Level.FINE, "updating Excludes");
-        String currentTests = getStringField(Constants.TESTS_FIELD, mojo);
-        String newTests = System.getProperty(Constants.TLDR_TESTS_PROPERTY);
+        String currentTests = getStringField(Constants.TEST_FIELD, mojo);
+        String newTests = System.getProperty(Constants.TLDR_TEST_PROPERTY);
         System.out.println("***********************  "+newTests+"  **************************");
         if (currentTests != null) {
         	newTests += (Constants.COMMA + currentTests);
         } 
         
-        setField(Constants.TESTS_FIELD, mojo, newTests);
+        setField(Constants.TEST_FIELD, mojo, newTests);
     }
 }
