@@ -20,6 +20,8 @@ public class Constants {
 	public static final String TLDR_NAME = "TLDR";
 
 	public static final String TEST_FIELD = "test";
+	public static final String EXCLUDES_FIELD = "excludes";
+	public static final String ALL_TEST_REGEX = "**/*$*";
 
 	public static final String TLDR_TEST_PROPERTY = "TLDR_TESTS";
     public static String MOJO_EXECUTION_EXCEPTION_BIN = "org.apache.maven.plugin.MojoExecutionException";
@@ -27,8 +29,11 @@ public class Constants {
     // simple characters:
     public static final Character DOT = '.';
     public static final String EMPTY = "";
+    public static final String SPACE = " ";
+    public static final String POUND = "#";
     public static final String COMMA = ",";
     public static final String SEMI_COLON = ";";
+    public static final String COLON = ":";
     public static final String HYPHEN = "-";
     public static final String STAR = "*";
     public static final String NEW_LINE = "\n";

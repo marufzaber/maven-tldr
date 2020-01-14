@@ -19,7 +19,6 @@ import uci.ics.mondego.tldr.tool.Constants;
 public class RunMojo extends DiffMojo {
 
 	 private static final Logger logger = LogManager.getLogger(RunMojo.class);	 
-	 protected String impactedTests =  null;
 
 	 @Override
 	 public void execute() throws MojoExecutionException, MojoFailureException  {
@@ -27,8 +26,8 @@ public class RunMojo extends DiffMojo {
 	     if (AgentLoader.loadDynamicAgent()) {
 	        	logger.info("AGENT LOADED!!!");
 	            System.setProperty(Constants.TLDR_TEST_PROPERTY, getImpactedTests());
-	        } else {
-	            throw new MojoExecutionException("I COULD NOT ATTACH THE AGENT");
-	        }
+	     } else {
+	            throw new MojoExecutionException("Agent attachment failed");
+	     }
 	 }
 }

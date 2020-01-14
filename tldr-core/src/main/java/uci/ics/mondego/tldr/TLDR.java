@@ -239,15 +239,13 @@ public class TLDR {
     	   }
     	
     	   String pkg = es.getKey().substring(0, es.getKey().lastIndexOf('('));
-    	   sb.append(pkg.substring(0,pkg.lastIndexOf('.')));
-    	   String func = pkg.substring(pkg.lastIndexOf('.')+1);
-    	   sb.append("#");
+    	   sb.append(pkg.substring(0,pkg.lastIndexOf(Constants.DOT)));
+    	   String func = pkg.substring(pkg.lastIndexOf(Constants.DOT)+1);
+    	   sb.append(Constants.POUND);
     	   sb.append(func);
     	   i++;
-    	   if(i % 1000 == 0) {
-    		   sb.append(" ");
-    	   } else if(i != (completeTestCaseSet.size() - 1)) {
-    		   sb.append(",");
+    	   if(i != (completeTestCaseSet.size() - 1)) {
+    		   sb.append(Constants.COMMA);
     	   }  		   
        }
        return sb.toString();
@@ -257,7 +255,7 @@ public class TLDR {
  	    StringBuilder sb = new StringBuilder();
         Set<Map.Entry<String, Integer>> all = completeTestCaseSet.entrySet();
         if(all.size() == 0){
-        	return "";
+        	return Constants.EMPTY;
         }
         sb.append("test {\n");
         sb.append("filter {\n");

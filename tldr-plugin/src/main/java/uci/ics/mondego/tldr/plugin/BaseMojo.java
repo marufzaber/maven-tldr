@@ -33,7 +33,6 @@ abstract class BaseMojo extends SurefirePlugin {
     static final String STAR = "*";
 	private static final Logger logger = LogManager.getLogger(BaseMojo.class);
     
-    
     /**
      * Hash code of a commit. This is needed to generate report for each 
      * sample commit iteratively in an experiment.
@@ -64,22 +63,6 @@ abstract class BaseMojo extends SurefirePlugin {
     protected long endTime;
     
     protected TLDR tldr = new TLDR();
-
-    public List<String> getTestClasses() {
-        DefaultScanResult defaultScanResult = null;
-        try {
-            Method scanMethod = AbstractSurefireMojo.class.getDeclaredMethod("scanForTestClasses", null);
-            scanMethod.setAccessible(true);
-            defaultScanResult = (DefaultScanResult) scanMethod.invoke(this, null);
-        } catch (NoSuchMethodException nsme) {
-            nsme.printStackTrace();
-        } catch (InvocationTargetException ite) {
-            ite.printStackTrace();
-        } catch (IllegalAccessException iae) {
-            iae.printStackTrace();
-        }
-        return (List<String>) defaultScanResult.getFiles();
-    }
     
     public Classpath getSureFireClassPath() throws MojoExecutionException {
         if (sureFireClassPath == null) {
