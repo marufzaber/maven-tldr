@@ -6,8 +6,6 @@ package uci.ics.mondego.tldr.plugin;
 
 import java.io.File;
 import java.lang.reflect.Field;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.util.List;
 
 import uci.ics.mondego.tldr.TLDR;
@@ -22,7 +20,6 @@ import org.apache.maven.plugin.surefire.SurefirePlugin;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
 import org.apache.maven.surefire.booter.Classpath;
-import org.apache.maven.surefire.util.DefaultScanResult;
 
 /**
  * Base Mojo for TLDR.
@@ -58,11 +55,9 @@ abstract class BaseMojo extends SurefirePlugin {
     
     protected Classpath sureFireClassPath;
     
-    protected long elapsedTime;
-    protected long startTime;
-    protected long endTime;
-    
-    protected TLDR tldr = new TLDR();
+    protected static double testRunElapsedTimeInSecond;
+    protected static long testRunEndTime;
+    protected static long testSelectionEndTime;
     
     public Classpath getSureFireClassPath() throws MojoExecutionException {
         if (sureFireClassPath == null) {
@@ -106,7 +101,6 @@ abstract class BaseMojo extends SurefirePlugin {
         } catch (IllegalAccessException iae) {
             iae.printStackTrace();
         }
-    	
     	return projectName;
     }
     

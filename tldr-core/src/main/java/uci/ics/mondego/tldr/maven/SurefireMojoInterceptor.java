@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 
+import uci.ics.mondego.tldr.TLDR;
 import uci.ics.mondego.tldr.tool.Constants;
 
 public final class SurefireMojoInterceptor extends AbstractMojoInterceptor {
@@ -53,7 +54,7 @@ public final class SurefireMojoInterceptor extends AbstractMojoInterceptor {
         	excludes.add(Constants.ALL_TEST_REGEX);
         	setField(Constants.EXCLUDES_FIELD, mojo, excludes);
         } else {
-            setField(Constants.TEST_FIELD, mojo, testsToRun);
+        	setField(Constants.TEST_FIELD, mojo, testsToRun);
         }       
     }
 }
