@@ -217,8 +217,7 @@ public class TLDR {
     	RedisHandler redisHandler = new RedisHandler();
     	if (redisHandler.projectExists(projectName)) {
     		return redisHandler.getProjectId(projectName);
-    	}
-    	
+    	}    	
     	redisHandler.insertProject(projectName);
     	redisHandler.close();
     	return redisHandler.getProjectId(projectName);
@@ -243,8 +242,6 @@ public class TLDR {
        }
        return sb.toString();
     }
-    
-    
     
     public static String getCLASS_DIR(){
     	return CLASS_DIR;
