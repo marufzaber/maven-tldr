@@ -33,7 +33,6 @@ import org.apache.maven.surefire.util.DefaultScanResult;
  *
  */
 abstract class BaseMojo extends SurefirePlugin {
-    static final String STAR = "*";
 	private static final Logger logger = LogManager.getLogger(BaseMojo.class);
     
     /**
@@ -140,10 +139,7 @@ abstract class BaseMojo extends SurefirePlugin {
             Method createProvidersMethod = 
             		AbstractSurefireMojo.class.getDeclaredMethod("createProviders", null);
             createProvidersMethod.setAccessible(true);                        
-            
-            
-            //createProvidersMethod.invoke(this, null);
-            
+
             List<ProviderInfo> provideInfos = (List<ProviderInfo>)
             		createProvidersMethod.invoke(this);
                            

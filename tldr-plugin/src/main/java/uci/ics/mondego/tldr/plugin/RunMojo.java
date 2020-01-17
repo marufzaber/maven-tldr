@@ -29,9 +29,9 @@ public class RunMojo extends DiffMojo {
 		 
 		 if (parallel_retest_all.equals(Constants.TRUE)) {
 	    	 testSelectionEndTime = System.nanoTime();
-	    	 logger.info(Constants.DISTINCTION_LINE);
+	    	 logger.info(Constants.DISTINCTION_LINE_STAR);
 	    	 logger.info("Parallel Retest-all Turned on!!!");
-	         logger.info(Constants.DISTINCTION_LINE);	    	 
+	         logger.info(Constants.DISTINCTION_LINE_STAR);	    	 
 	         if (AgentLoader.loadDynamicAgent()) {
 		            System.setProperty(Constants.TLDR_TEST_PROPERTY, Constants.ALL_TEST_REGEX);
 		     } else {

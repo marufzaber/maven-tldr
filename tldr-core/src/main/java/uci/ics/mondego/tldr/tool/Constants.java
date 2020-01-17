@@ -21,8 +21,7 @@ public interface Constants {
 
 	public static final String TEST_FIELD = "test";
 	public static final String EXCLUDES_FIELD = "excludes";
-	
-	
+		
 	public static final String THREAD_COUNT_FIELD = "threadCount"; 
 	public static final String USE_UNLIMITED_THREADS_FIELD = "useUnlimitedThreads";
 	public static final String PARALLEL_FIELD = "parallel";
@@ -61,9 +60,12 @@ public interface Constants {
         
     public static final String LOG_DIRECTORY = "TLDR_LOG";
     
-    public static final String DISTINCTION_LINE = 
-    		"------------------------------------------------------------------------";
-    
+    public static final String DISTINCTION_LINE_EQUAL = 
+    		"========================================================================";
+
+    public static final String DISTINCTION_LINE_STAR = 
+    		"************************************************************************";
+
     // Logging flag
     public static final String TEST_RUN_END_TIME_IN_SEC = "TEST RUN END TIME (s) : ";
 }
