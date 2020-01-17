@@ -147,8 +147,11 @@ public class DependencyExtractor {
 				this.syncAllPossibleDependency(dep, dependent);
 			}
 			
-			for(String dep: allStaticDependency) {
-				this.syncSingleDependency(dep, dependent);
+			for (String dep: allStaticDependency) {
+				this.syncAllPossibleDependency(dep, dependent);
+				
+				/*** this is commented out based on reviews got *****/
+				//this.syncSingleDependency(dep, dependent);
 			}
 			
 			for(String dep: allFinalDependency) {
@@ -269,7 +272,7 @@ public class DependencyExtractor {
 			int index = dependency.indexOf("(");
 			StringBuilder sb = new StringBuilder();
 			sb.append(dependency.substring(index));
-			for(int i = index - 1; i >= 0; i--) {
+			for (int i = index - 1; i >= 0; i--) {
 				if (dependency.charAt(i) == Constants.DOT) {
 					break;
 				}
@@ -277,7 +280,7 @@ public class DependencyExtractor {
 			}
 			
 			String pattern = sb.toString();
-			String claz = dependency.substring(0, dependency.indexOf(pattern) >=0? 
+			String claz = dependency.substring(0, dependency.indexOf(pattern) >= 0 ? 
 					dependency.indexOf(pattern) - 1: dependency.length());
 				
 			List<String> keysDown = traverseClassHierarchyDownwards(claz, pattern);
@@ -288,6 +291,7 @@ public class DependencyExtractor {
 			}
 						
 			List<String> keysUp = traverseClassHierarchyUpwards(claz, pattern);
+			
 			if(CollectionUtils.isEmpty(keysUp)) {
 				return;
 			}

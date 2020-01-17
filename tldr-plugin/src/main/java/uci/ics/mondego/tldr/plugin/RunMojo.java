@@ -24,7 +24,10 @@ public class RunMojo extends DiffMojo {
 
 	 @Override
 	 public void execute() throws MojoExecutionException, MojoFailureException  {
-	     if (parallel_retest_all.equals(Constants.TRUE)) {
+		 
+	     System.setProperty(Constants.PARALLEL_RETEST_ALL, parallel_retest_all);
+		 
+		 if (parallel_retest_all.equals(Constants.TRUE)) {
 	    	 testSelectionEndTime = System.nanoTime();
 	    	 logger.info(Constants.DISTINCTION_LINE);
 	    	 logger.info("Parallel Retest-all Turned on!!!");

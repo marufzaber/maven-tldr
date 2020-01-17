@@ -152,12 +152,6 @@ abstract class BaseMojo extends SurefirePlugin {
             executeProviderMethod.setAccessible(true);
             RunResult runResult = 
             		(RunResult) executeProviderMethod.invoke(this, provideInfos.get(3));
-			
-            
-            System.out.println("###############################################");
-            System.out.println();
-            System.out.println("###############################################");
-            
 		} catch (NoSuchMethodException nsme) {
             nsme.printStackTrace();
         } catch (InvocationTargetException ite) {
