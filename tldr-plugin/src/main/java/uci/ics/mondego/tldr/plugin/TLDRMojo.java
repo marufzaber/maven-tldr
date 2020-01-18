@@ -96,7 +96,7 @@ public class TLDRMojo extends RunMojo {
 	private String getLogDirectory () {
 		String homeDirectory = System.getProperty("user.home");
 		
-		if (log_directory.equals("XXXX")) {
+		if (!log_directory.equals("XXXX")) {
 			// If a specific directory is fixed then instead of home directory,
 			// in the specified directory the log file is written.
 			homeDirectory = log_directory; 
