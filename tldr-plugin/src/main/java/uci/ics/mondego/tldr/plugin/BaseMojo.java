@@ -64,6 +64,12 @@ abstract class BaseMojo extends SurefirePlugin {
 
     @Parameter(defaultValue = "${basedir}")
     protected File basedir;
+
+    /**
+     * Optional flag to write Logs to a particular directory.
+     */
+    @Parameter(property = "log.directory", required = false, defaultValue = "XXXX")
+    protected String log_directory;
     
     protected Classpath sureFireClassPath;
     
@@ -126,11 +132,14 @@ abstract class BaseMojo extends SurefirePlugin {
     		projectField.setAccessible(true);
             MavenProject accessedProject = (MavenProject) projectField.get(this);
             projectName = accessedProject.getArtifact().getArtifactId();
-    	} catch (NoSuchFieldException nsfe) {
+    	} 
+    	catch (NoSuchFieldException nsfe) {
             nsfe.printStackTrace();
-        } catch (IllegalAccessException iae) {
+        } 
+    	catch (IllegalAccessException iae) {
             iae.printStackTrace();
         }
+    	
     	return projectName;
     }
     
@@ -148,11 +157,14 @@ abstract class BaseMojo extends SurefirePlugin {
             executeProviderMethod.setAccessible(true);
             RunResult runResult = 
             		(RunResult) executeProviderMethod.invoke(this, provideInfos.get(3));
-		} catch (NoSuchMethodException nsme) {
+		} 
+		catch (NoSuchMethodException nsme) {
             nsme.printStackTrace();
-        } catch (InvocationTargetException ite) {
+        } 
+		catch (InvocationTargetException ite) {
             ite.printStackTrace();
-        } catch (IllegalAccessException iae) {
+        } 
+		catch (IllegalAccessException iae) {
             iae.printStackTrace();
         }
 	}	
