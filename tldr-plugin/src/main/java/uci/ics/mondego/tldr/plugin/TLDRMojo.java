@@ -62,7 +62,7 @@ public class TLDRMojo extends RunMojo {
 	    	 
 	    	 // Appends the run summary in a CSV file names SUMMARY.csv
 	    	 String csvFileName = getLogDirectory()+ "SUMMARY.csv";
-	    	 writeReportSummaryInCsv(csvFileName, report);    	 
+	    	 writeReportSummaryInCsv(csvFileName, report);    
 	     }
 	 } 
 	

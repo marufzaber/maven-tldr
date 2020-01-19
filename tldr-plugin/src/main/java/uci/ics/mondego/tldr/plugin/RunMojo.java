@@ -7,7 +7,6 @@ import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.ResolutionScope;
 
-import uci.ics.mondego.tldr.TLDR;
 import uci.ics.mondego.tldr.maven.AgentLoader;
 import uci.ics.mondego.tldr.model.Report;
 import uci.ics.mondego.tldr.tool.Constants;
@@ -50,6 +49,6 @@ public class RunMojo extends DiffMojo {
 		     } else {
 		            throw new MojoExecutionException("Agent attachment failed");
 		     }
-	     }		
+	     }
 	 }
 }
