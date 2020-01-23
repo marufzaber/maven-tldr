@@ -3,8 +3,6 @@
 import sys
 import os
 
-
-
 # This method parses git log history, Extracts the hashcodes for each commit, and list them by 
 # oldest to latest order.
 def get_sha(argv):

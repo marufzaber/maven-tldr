@@ -1,17 +1,76 @@
 #!/bin/bash
 
-dataset_dir=$1
+#########################################################
+# This script does the Retest All baseline. This script #
+# iterates through each project and runs retest all for #
+# each commit periodically. This script will write logs #
+# in the LOG folder. In order to make this script place #
+# this script to the home directory of this particular  #
+# baseline. For example - 								#
+#    RETEST-ALL/										#
+#        -------- projects/								#
+#		 -------- SAMPLE_COMMIT/						#
+#		 -------- LOG/									#
+#		 -------- retest_all.sh 						#
+#########################################################
 
-cd $dataset_dir
+base_directory=$PWD
+dataset_dir=$PWD"/projects"
+commit_sample_directory=$PWD"/SAMPLE_COMMIT"
+log_directory=$PWD"/LOG"
 
-for l in $(ls)
-do
-	echo $l
-	cd $l
-	mvn clean install -Dmaven.test.skip=true -Dmaven.site.skip=true -Dmaven.javadoc.skip=true
-	mvn clean install surefire-report:report  
-	mvn test -Dmaven.test.failure.ignore=true
-	mvn surefire-report:report-only
 
-	cd $dataset_dir
+## Clean up
+rm -rf LOG/
+
+for project in $(ls $dataset_dir); do
+
+	echo "*****************  "$project"  *****************"
+	project_log_directory=$log_directory'/'$project
+	mkdir -p $project_log_directory
+	
+	retest_all_summary=$project_log_directory"/SUMMARY.csv"
+
+	sample_commit=$commit_sample_directory'/'$project'.txt'
+
+	serial=0
+	while read -r line; do		
+		cd $dataset_dir'/'$project
+
+		# needed for errorless checkout to another commit
+		rm -f .git/index.lock 
+	    git reset --hard $line  
+	    
+	    if mvn -q clean compile ; then		
+	    	
+	    	# If we have 20 pairs commits that builds successfully then stop. 
+	    	if [ "$serial" -eq 42 ]; then
+      			break
+  			fi
+  			
+  			mvn clean
+	    	((serial=serial+1))
+		    			
+			r=$((time mvn surefire-report:report -Drat.skip=true -Dmaven.test.failure.ignore=true -Dcheckstyle.skip)2>&1)
+			t=$(tail -n3 <<< "$r" | grep real)
+			t=$(echo $t | awk '{print $2}')
+
+			result=$serial','$line','$t
+			echo $result >> $retest_all_summary
+			
+			report=$project_log_directory'/'$serial'_'$line'.html'
+
+	     	surefire_report=$( find target/site/* )
+			if [[ ! -z "${surefire_report// }" ]] ;  then
+				echo "TLDR REPORT FOUND..... MOVING TO LOG DIRECTORY"
+				cat $surefire_report >> $report
+			else
+				echo '********* NO REPORT FOUND FOR TLDR **********'
+			fi
+
+		fi
+
+	done < "$sample_commit"
+	
+	cd $base_directory
 done
