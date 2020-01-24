@@ -30,42 +30,30 @@ public class TLDRMojo extends RunMojo {
 	private static final Logger logger = LogManager.getLogger(TLDRMojo.class);
 
 	@Override
-	 public void execute() throws MojoExecutionException, MojoFailureException  {	     
-	     testRunEndTime = System.nanoTime();	 
+	 public void execute() throws MojoExecutionException, MojoFailureException  {	     		
+		testRunEndTime = System.nanoTime();	 
 	     
 	     // test selection end time == test run start time
 	     testRunElapsedTimeInSecond = testRunEndTime - testSelectionEndTime;
 	     testRunElapsedTimeInSecond = (double) testRunElapsedTimeInSecond / 1000000000.0;	
 	     	     
 	     ReportWriter reportWriter = new ReportWriter();
+	     String logFileName = 
+	    		 getLogDirectory() 
+	    		 + commit_serial 
+	    		 + "_REPORT_" 
+	    		 + commit_hash 
+	    		 + "_.txt";
 	     
-	     if (parallel_retest_all.equals(Constants.TRUE)) {
-		     String logFileName = 
-		    		 getLogDirectory() 
-		    		 + commit_serial 
-		    		 + "_RETEST_ALL_REPORT_" 
-		    		 + commit_hash 
-		    		 + "_.txt";
-	    	 reportWriter.logExperiment(logFileName, testRunElapsedTimeInSecond);
-	     } else {
-		     String logFileName = 
-		    		 getLogDirectory() 
-		    		 + commit_serial 
-		    		 + "_REPORT_" 
-		    		 + commit_hash 
-		    		 + "_.txt";
-		     
-	    	 reportWriter.logExperiment(
-		    		 logFileName, 
-		    		 report, 
-		    		 testRunElapsedTimeInSecond); 
-	    	 
-	    	 // Appends the run summary in a CSV file names SUMMARY.csv
-	    	 String csvFileName = getLogDirectory()+ "SUMMARY.csv";
-	    	 System.out.println("CSV fil is : " + csvFileName);
-	    	 
-	    	 writeReportSummaryInCsv(csvFileName, report);    
-	     }
+    	 reportWriter.logExperiment(
+	    		 logFileName, 
+	    		 report, 
+	    		 testRunElapsedTimeInSecond); 
+    	 
+    	 // Appends the run summary in a CSV file names SUMMARY.csv
+    	 String csvFileName = getLogDirectory()+ "SUMMARY.csv";
+    	 
+    	 writeReportSummaryInCsv(csvFileName, report);    
 	 } 
 	
 	/**

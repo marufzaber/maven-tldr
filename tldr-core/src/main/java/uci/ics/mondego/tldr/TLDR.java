@@ -68,7 +68,7 @@ public class TLDR {
     public static ConcurrentHashMap<String, Method> allChangedOrNewMethods;
     public static ConcurrentHashMap<String, Method> allExtractedTestMethods;
     public static ConcurrentHashMap<String, Boolean> allNewAndChangeTests;
-    
+        
     public TLDR(){
     	Date date = new Date();      
         String LogDate= new SimpleDateFormat("yyyyMMdd").format(date);
@@ -219,8 +219,12 @@ public class TLDR {
     private String getProjectId(String projectName) {
     	RedisHandler redisHandler = new RedisHandler();
     	if (redisHandler.projectExists(projectName)) {
+    		System.setProperty(Constants.FIRST_TIME, Constants.FALSE);
     		return redisHandler.getProjectId(projectName);
-    	}    	
+    	}
+    	// Else insert the project and set FIRST_TIME flag to true so that all the tests are run.
+    	System.out.println("FIRST TIME GOT CALLED SETTING TO TRUE ");
+    	System.setProperty(Constants.FIRST_TIME, Constants.TRUE);
     	redisHandler.insertProject(projectName);
     	redisHandler.close();
     	return redisHandler.getProjectId(projectName);

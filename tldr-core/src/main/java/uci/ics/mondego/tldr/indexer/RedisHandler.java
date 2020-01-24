@@ -131,7 +131,7 @@ public class RedisHandler{
 	
 	/** 
 	 * Returns all methods and fields of a project. 
-	 * */
+	 **/
 	public Set<String> getAllMethodsAndFields(String projectId){
 		StringBuilder sb = new StringBuilder();
 		sb.append(projectId);
