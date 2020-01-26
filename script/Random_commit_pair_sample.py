@@ -23,13 +23,14 @@ def sample(argv1, argv2):
 	print len(sha)
 
 	begin = 1
-	if (len(sha) >= 150):
-		begin = 50
+	ll = len(sha)
+	if (ll >= 150):
+		begin = int(ll / 2)
 
 	var = random.sample(range( begin, len(sha) - 1), 70)
 	var.sort()
 	filename = "SAMPLED_COMMITS/" + argv2
-
+	print sha
 	with open(filename, 'w') as f:
 		for i in var:
 			f.write(sha[i % len(sha)])

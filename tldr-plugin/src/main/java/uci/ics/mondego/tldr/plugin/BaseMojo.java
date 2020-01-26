@@ -4,7 +4,6 @@
 
 package uci.ics.mondego.tldr.plugin;
 
-import java.io.File;
 import java.lang.reflect.Field;
 
 import org.apache.log4j.LogManager;
@@ -45,8 +44,12 @@ abstract class BaseMojo extends SurefirePlugin {
     @Parameter(defaultValue = "${project.build.directory}")
     protected String projectBuildDir;
 
-    @Parameter(defaultValue = "${basedir}")
-    protected File basedir;
+    /**
+     * Name of the project. This is needed particularly for multi module projects as it is difficult to
+     * figure out which project is the parent project.
+     */
+    @Parameter(property = "multimodule.projectname", required = false, defaultValue = "XXX")
+    protected String multi_module_project_name;
 
     /**
      * Optional flag to write Logs to a particular directory.
@@ -76,22 +79,44 @@ abstract class BaseMojo extends SurefirePlugin {
         }
         return sureFireClassPath;
     }
+    
+    public String getModuleName() {
+    	String moduleName = multi_module_project_name;
+    	Field projectField;
+		try {
+			projectField = AbstractSurefireMojo.class.getDeclaredField("project");
+			projectField.setAccessible(true);
+	        MavenProject accessedProject = (MavenProject) projectField.get(this);
+	        moduleName = accessedProject.getArtifact().getArtifactId();
+		} catch (NoSuchFieldException | SecurityException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IllegalArgumentException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (IllegalAccessException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+        return moduleName;
+    }
         
     public String getProjectName() {
-    	String projectName = "XXX";
+    	String projectName = multi_module_project_name;
     	try {
     		Field projectField = AbstractSurefireMojo.class.getDeclaredField("project");
     		projectField.setAccessible(true);
             MavenProject accessedProject = (MavenProject) projectField.get(this);
-            projectName = accessedProject.getArtifact().getArtifactId();
+            
+            if (multi_module_project_name.equals("XXX")) {          	
+                projectName = accessedProject.getArtifact().getArtifactId();
+            }
     	} 
     	catch (NoSuchFieldException nsfe) {
             nsfe.printStackTrace();
-        } 
-    	catch (IllegalAccessException iae) {
+        } catch (IllegalAccessException iae) {
             iae.printStackTrace();
         }
-    	
     	return projectName;
     }	
 }

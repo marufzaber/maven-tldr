@@ -20,10 +20,20 @@ import uci.ics.mondego.tldr.tool.Constants;
 import uci.ics.mondego.tldr.tool.ReportWriter;
 
 /**
- * Mojo to run TLDR
+ * Mojo to run TLDR A sample command to run this plugin would look like  - 
+ * 
+ * mvn -q com.mondego.ics.uci:tldr-plugin:1.0.2-SNAPSHOT:tldr 
+ * -Dcommit.serial=<serial>
+ * -Dcommit.hash=<hash>
+ * -Dlog.directory=<log_dir> 
+ * -Ddebug.flag=<true/false>
+ * -Dmultimodule.projectname=<project name>
+ * -Dmaven.test.failure.ignore=true 
+ * -Drat.skip=true  
  * @author demigorgan
  *
  */
+
 @Mojo(name = "tldr", requiresDirectInvocation = true, requiresDependencyResolution = ResolutionScope.TEST)
 @Execute(phase = LifecyclePhase.TEST, lifecycle = "tldr")
 public class TLDRMojo extends RunMojo {
@@ -39,7 +49,9 @@ public class TLDRMojo extends RunMojo {
 	     	     
 	     ReportWriter reportWriter = new ReportWriter();
 	     String logFileName = 
-	    		 getLogDirectory() 
+	    		 getLogDirectory()
+	    		 + getModuleName()
+	    		 + Constants.UNDERSCORE
 	    		 + commit_serial 
 	    		 + "_REPORT_" 
 	    		 + commit_hash 
@@ -51,9 +63,20 @@ public class TLDRMojo extends RunMojo {
 	    		 testRunElapsedTimeInSecond); 
     	 
     	 // Appends the run summary in a CSV file names SUMMARY.csv
-    	 String csvFileName = getLogDirectory()+ "SUMMARY.csv";
+    	 String csvFileName = 
+    			 getLogDirectory() 
+    			 + getModuleName() 
+    			 + Constants.UNDERSCORE 
+    			 + "SUMMARY.csv";
     	 
-    	 writeReportSummaryInCsv(csvFileName, report);    
+    	 writeReportSummaryInCsv(csvFileName, report);  
+    	 
+    	 if(debug_flag.equals(Constants.TRUE)) {
+    		 System.out.println(Constants.DISTINCTION_LINE_STAR);
+    		 System.out.println(" Project name : " + multi_module_project_name);
+    		 System.out.println("Module name : " + getModuleName());
+    		 System.out.println(Constants.DISTINCTION_LINE_STAR);
+    	 }
 	 } 
 	
 	/**
