@@ -30,7 +30,9 @@ public class RedisHandler implements DatabaseHandler {
 	private static RedisHandler instance = null; 
    
     private static final JedisPoolConfig poolConfig = buildPoolConfig();
-    private static JedisPool jedisPool = new JedisPool(poolConfig, "localhost", 6379,10*1000);  
+    private static volatile JedisPool jedisPool;
+    //= 
+    //		new JedisPool(poolConfig, "localhost", 6379, 10*1000);  
     private Jedis jedis;
     private static int jedicInstanceCount = 0; 
     
@@ -52,6 +54,7 @@ public class RedisHandler implements DatabaseHandler {
 	public RedisHandler() {
 		try {
 			 jedis = jedisPool.getResource();
+			 
 			 if (jedis != null) {
 				 incJedisCount();
 			 } else {
@@ -339,16 +342,12 @@ public class RedisHandler implements DatabaseHandler {
 	}
 	
 	public static synchronized void destroyPool() {
-		if(getJedisCount() == 0) {
-			jedisPool.close();
-		    jedisPool.destroy();	
-		}
+		jedisPool.close();
+		jedisPool.destroy();	
 	}
 	
-	public static synchronized void createPool() {
-		if(getJedisCount() == 0) {
-			jedisPool = new JedisPool(poolConfig, "localhost", 6379, 10*1000);	
-		}
+	public static synchronized void createPool() {	
+		jedisPool = new JedisPool(poolConfig, "localhost", 6379, 10*1000);	
 	}
 	
 	public void close() {
